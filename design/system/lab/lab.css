@@ -1,0 +1,4 @@
+.lab-bare { position: fixed; inset: 0; }
+.lab-bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; padding: 0 0 16px; }
+.lab { font: 16px/1.5 var(--font-text); color: var(--color-text); }
+.lab .bb-stage { box-shadow: 0 0 0 1px var(--color-border); }

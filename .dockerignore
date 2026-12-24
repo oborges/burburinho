@@ -1,0 +1,55 @@
+# Keep in sync with .ceignore (src/shared/ignore-files.test.ts checks it).
+# The image build needs only: package*.json, *.html, public/, src/, design/system/, vite.config.ts, tsconfig.json.
+
+# version control and tooling
+.git
+.gitignore
+.claude
+.vscode
+.idea
+.DS_Store
+**/.DS_Store
+
+# installed and built inside the image
+node_modules
+dist
+
+# credentials and deployment secrets
+.deploy-secrets
+.env
+.env.*
+**/*.pem
+**/*.key
+
+# local data
+data
+.design-env
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+**/*.sqlite*
+**/*.tgz
+**/*.tar.gz
+**/*.zip
+**/burburinho-backup*
+
+# design work that never ships (design/system stays: the app imports it)
+design/screenshots
+design/prototypes
+design/references
+design/reviews
+design/fixtures
+design/tools
+
+# temporary testing artifacts
+coverage
+tmp
+**/*.log
+
+# tests and their harness never ship
+**/*.test.ts
+src/server/testing
+
+# guides for people, not for the image
+docs

@@ -1,0 +1,29 @@
+/* The presenter's app and the projector: the design system (design/DESIGN.md), a small reset, and the slide layout.
+   The participant's page does not load this file. */
+@import "@bb/assets/fonts/fonts.css";
+@import "@bb/tokens/tokens.css";
+@import "@bb/components/system.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+:root { font-family: var(--font-text); color: var(--color-text); background: var(--color-bg); }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+/* ---------- slide view (big screen) ----------
+   Lives inside one Stage (design/system), which owns theme, ratio and container. Colours are stage tokens only.
+   Charts are drawn by design/system/components/dataviz*.tsx and styled in system.css. */
+.sv { position: absolute; inset: 0; padding: min(4.4cqw, 7.8cqh) 5cqw 8cqh; display: flex; flex-direction: column; gap: 4cqh; font-size: 2.5cqh; }
+.sv-body { flex: 1; min-height: 0; position: static; }
+.sv:has(.bb-stageclock) .bb-stage-q { padding-right: calc(var(--su) * 12); }
+.sv-quiztext { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--su) * 2); }
+.sv-quiztext .bb-stagenote { height: auto; }
+.sv-count { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--su) * 1); color: var(--stage-ink2); font-size: calc(var(--su) * 2.4); }
+.sv-count b { color: var(--stage-ink); font: var(--weight-heavy) calc(var(--su) * 20) / .9 var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: the result of every change still shows, at once. */
+@media (prefers-reduced-motion: reduce) {
+  .bb-stage * { animation-duration: 1ms !important; transition-duration: 0s !important; /* not 1ms: that animates every property of every element, and charts then measure a layout that is still moving */ }
+  .float { animation: none !important; } /* reactions appear in place and leave after three seconds */
+}

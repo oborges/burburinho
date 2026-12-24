@@ -1,0 +1,9 @@
+# Runs a ready-made image instead of building this folder. In .env:
+#   COMPOSE_FILE=compose.yaml:compose.image.yaml
+#   BURBURINHO_IMAGE=registry.example.org/burburinho:1.0.0
+# Then use the same commands as always. Needs Docker Compose 2.24 or newer.
+services:
+  burburinho:
+    build: !reset null
+    image: ${BURBURINHO_IMAGE:?Set BURBURINHO_IMAGE to the image you want to run}
+    pull_policy: missing

@@ -1,0 +1,93 @@
+/* The stage around a slide, and the presenter's console. The stage's own drawing is in design/system/components/system.css. */
+
+/* ---------- around the slide */
+.present { position: fixed; inset: 0; }
+.present .sv { padding-bottom: calc(var(--su) * 6.4); }
+.present:has(.bb-join-corner) .sv { right: 9.2cqw; }
+.countdown { position: absolute; z-index: 4; top: min(2.6cqw, 4.6cqh); right: 5cqw; padding: calc(var(--su) * .35) calc(var(--su) * .9); border-radius: calc(var(--su) * .6); background: var(--stage-soft); font: var(--weight-heavy) calc(var(--su) * 3.4) / 1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.present:has(.countdown) .bb-stage-q { padding-right: calc(var(--su) * 12); }
+.present:has(.bb-join-corner):has(.countdown) .bb-stage-q { padding-right: 0; }
+.present:has(.bb-join-corner) .countdown { top: auto; bottom: calc(var(--su) * 6); right: 1cqw; width: 11cqw; padding-inline: 0; text-align: center; }
+.present:has(.bb-stageclock) .countdown { top: calc(var(--su) * 11); }
+.countdown.urgent { background: var(--stage-data-2); color: var(--stage-bg); }
+.float { position: absolute; bottom: 8cqh; font-size: 5cqh; animation: floatUp 3s ease-out forwards; pointer-events: none; }
+@keyframes floatUp { to { transform: translateY(-60cqh) scale(1.4); opacity: 0; } }
+
+.stage-reconnecting { position: absolute; z-index: 6; left: 50%; top: calc(var(--su) * 1); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--su) * .6); margin: 0; padding: calc(var(--su) * .4) calc(var(--su) * 1.1); border-radius: calc(var(--su) * .5); background: var(--stage-ink); color: var(--stage-bg); font: var(--weight-semibold) calc(var(--su) * 1.42) / 1.2 var(--font-text); } .stage-reconnecting i { width: .6em; height: .6em; border-radius: 50%; background: currentColor; }
+
+/* ---------- the stage in the presenter's window */
+.pc-dock { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: 14px; width: fit-content; margin: 0 auto; opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease-standard); }
+.pc-dock:is(.is-on, :focus-within) { opacity: 1; pointer-events: auto; }
+.pc-dock .bb-toolbar { outline: 1px solid rgb(255 255 255 / .16); }
+.pc-dock .bb-kbd { margin-left: 2px; }
+.pc-pos { padding: 0 var(--space-2); font-size: var(--text-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pc-full:has(.present [data-tight]) .pc-dock { opacity: 1; pointer-events: auto; }
+.pc-tight { display: none; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--radius-s); background: var(--color-warning-soft); color: var(--color-warning); font: var(--weight-semibold) var(--text-3) / 1.2 var(--font-text); white-space: nowrap; }
+:is(.pc-full, .pc-now):has(.present [data-tight]) .pc-tight { display: inline-flex; }
+
+/* ---------- the console */
+.pc-message { max-width: 44ch; padding: var(--space-6); text-align: center; font-size: var(--text-7); line-height: 1.5; }
+.pc-alone { display: grid; place-items: center; min-height: 100vh; }
+.pc { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; background: var(--color-bg); color: var(--color-text); }
+.pc-bar { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-topbar); padding: 0 var(--space-5); border-bottom: var(--border-hairline) solid var(--color-border); }
+.pc-home { display: grid; place-items: center; width: 32px; height: 32px; margin-left: -4px; color: inherit; border-radius: var(--radius-s); }
+.pc-bar h1 { display: flex; gap: var(--space-2_5); align-items: baseline; min-width: 0; margin-right: auto; font: var(--weight-bold) var(--text-6) / 1.2 var(--font-text); white-space: nowrap; }
+.pc-bar h1 span { overflow: hidden; text-overflow: ellipsis; font-weight: var(--weight-regular); color: var(--color-text-secondary); }
+.pc-bar .bb-clock { margin: 0 var(--space-2); }
+.pc-endbtn.bb-btn { color: var(--color-danger); }
+/* --stage-h: what is left for the stage once everything around it has its place. */
+.pc-main { --side: clamp(300px, 24vw, 400px); display: grid; grid-template: "now side" minmax(0, 1fr) "strip strip" auto / minmax(0, 1fr) var(--side); gap: var(--space-4) var(--space-6); min-height: 0; padding: var(--space-4) var(--space-5) var(--space-3); overflow: auto; }
+.pc-now { container-type: inline-size; grid-area: now; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; }
+.pc-say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); min-height: 30px; font-size: var(--text-7); line-height: 1.25; color: var(--color-text-secondary); }
+.pc-say > *, .pc-say strong { display: inline-flex; align-items: center; gap: 7px; } .pc-say > .pc-tight { display: none; margin-left: auto; }
+.pc-say b { color: var(--color-text); font-weight: var(--weight-bold); } .pc-say b i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.pc-say b.is-open { color: var(--color-live); }
+.pc-say b.is-closed { padding: 3px 10px; border-radius: var(--radius-s); background: var(--color-text); color: var(--color-bg); }
+.pc-say strong { padding: 3px 10px; border-radius: var(--radius-s); background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: var(--weight-semibold); }
+/* The largest 16:9 that fits the space. Its controls stay right under it. */
+.pc-stage { flex: 0 1 auto; width: min(100%, (100dvh - 336px) * 16 / 9); }
+.pc-stage > div { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-m); box-shadow: 0 0 0 1px var(--color-border); }
+.pc-stage.is-private > div { box-shadow: 0 0 0 2px var(--color-accent); }
+.pc-stage .present { position: absolute; }
+.pc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.pc-next.bb-btn { min-width: 176px; } .pc-controls .pc-next .bb-btn-label { flex: 1; text-align: left; }
+.pc-controls .bb-iconbtn { border: var(--border-hairline) solid var(--color-border-input); }
+.pc-sep { width: 1px; height: 26px; margin: 0 var(--space-1); background: var(--color-border); }
+.pc-controls .bb-btn:is(.pc-reveal, .pc-on) { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-text); }
+.pc-controls .bb-btn.pc-on { font-variant-numeric: tabular-nums; }
+.pc-side { grid-area: side; display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; }
+.pc-upnext { display: grid; gap: var(--space-2); flex: none; } .pc-upnext h2 { display: flex; gap: var(--space-2_5); font: var(--weight-bold) var(--text-5) / 1.3 var(--font-text); } .pc-upnext h2 span { font-weight: var(--weight-medium); color: var(--color-text-secondary); }
+.pc-thumb { width: min(100%, 300px); overflow: hidden; border-radius: var(--radius-s); box-shadow: 0 0 0 1px var(--color-border); }
+.pc-thumb *, .pc-strip .bb-stage * { animation: none !important; transition: none !important; }
+.pc-upnext p, .pc-none { color: var(--color-text-secondary); font-size: var(--text-5); }
+.pc-answer { font-size: var(--text-7); line-height: 1.4; } .pc-answer b { margin-right: 6px; }
+.pc-side .bb-notes { flex: 1 1 130px; grid-template-rows: auto minmax(0, 1fr); align-content: start; min-height: 110px; }
+.pc-side .bb-notes-body { overflow: auto; overflow-wrap: break-word; } .pc-side .bb-notes-body p + p { margin-top: .6em; }
+.pc-strip { grid-area: strip; min-width: 0; }
+.pc-strip > div { position: relative; display: flex; gap: var(--space-1); overflow-x: auto; padding: 2px; scrollbar-width: thin; }
+.pc-strip .bb-thumb { flex: none; width: 142px; }
+.pc-keys { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.pc .bb-statusbar { overflow: hidden; white-space: nowrap; }
+.pc-keylist { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: var(--space-2) var(--space-6); } .pc-keylist div { display: grid; grid-template-columns: 92px 1fr; gap: var(--space-3); align-items: baseline; } .pc-keylist dt { display: flex; gap: 4px; } .pc-keylist dd { margin: 0; line-height: 1.4; }
+
+/* One line of controls, also in Portuguese: first the key hints go (they are in the bar at the bottom), then the small icons. */
+@container (max-width: 1080px) { .pc-controls { flex-wrap: nowrap; } .pc-controls > .bb-btn > .bb-kbd { display: none; } .pc-controls .bb-btn-l { padding-inline: var(--space-3); white-space: nowrap; } .pc-next.bb-btn { min-width: 150px; } .pc-sep { display: none; } .pc-timer:not(.pc-on) .bb-btn-label { display: none; } }
+@container (max-width: 860px) { .pc-controls { gap: 6px; } .pc-controls .bb-btn-l { padding-inline: var(--space-2_5); font-size: var(--text-5); } .pc-next.bb-btn { min-width: 124px; } .pc-controls .bb-btn:not(.pc-next, .pc-timer) .bb-icon { display: none; } }
+
+/* Short windows give the strip's height to the stage. */
+@media (max-height: 760px) { .pc-main { grid-template: "now side" minmax(0, 1fr) / minmax(0, 1fr) var(--side); } .pc-strip { display: none; } .pc-stage { width: min(100%, (100dvh - 232px) * 16 / 9); } }
+/* A tablet or a phone in the hand: the stage, the controls, then everything else. */
+@media (max-width: 900px) {
+  .pc-main { display: flex; flex-direction: column; } .pc-stage { width: 100%; } .pc-strip { display: block; } .pc .bb-statusbar, .pc-thumb { display: none; } .pc-side, .pc-now { flex: none; }
+  .pc-bar { flex-wrap: wrap; padding: var(--space-2) var(--space-4); } .pc-bar h1 span { display: none; }
+  .pc-controls { flex-wrap: wrap; } .pc-next.bb-btn { flex: 1; } .pc-controls > .bb-btn > .bb-kbd, .pc-sep { display: none; }
+}
+/* A phone in the hand: where to go and the two menus on the first row, what the room sees on the second. Never a button alone. */
+@media (max-width: 560px) {
+  .pc-controls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .pc-controls:not(.is-ended) { display: flex; } .pc-controls:not(.is-ended) > * { order: 2; flex: 1 1 0; min-width: 0; } .pc-controls:not(.is-ended)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: -8px; }
+  .pc-controls:not(.is-ended) > :is(.bb-iconbtn, .bb-menu-anchor, .pc-next) { order: 0; } .pc-controls:not(.is-ended) > :is(.bb-iconbtn, .bb-menu-anchor) { flex: none; } .pc-controls .pc-next.bb-btn { flex: 1 1 0; min-width: 0; }
+  .pc-controls:not(.is-ended) > .bb-btn:not(.pc-next) { height: auto; min-height: 48px; padding: 6px 8px; white-space: normal; line-height: 1.15; text-wrap: balance; }
+  .pc-controls.is-ended > * { grid-column: span 6; }
+}
+.pc-controls .bb-menu { min-width: 190px; } .pc-controls .bb-menu-end { min-width: 340px; }

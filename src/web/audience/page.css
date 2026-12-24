@@ -1,0 +1,4 @@
+/* Only what belongs to this page and not to a component. */
+body { margin: 0; background: var(--stage-bg); }
+.join { flex: 1; display: flex; flex-direction: column; gap: var(--space-5); padding: 32px var(--edge) 0; } .join h1 { margin-top: var(--space-5); font-size: 34px; line-height: 1.04; } .join .bb-submit { margin-inline: calc(var(--edge) * -1); }
+.join .bb-code-input { padding-inline: 8px; } .join .bb-loading-block { margin: auto; }

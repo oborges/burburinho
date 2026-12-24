@@ -1,0 +1,7 @@
+# Left out of `git archive`, which makes the copy of the source that can be published (design/RELEASE-READINESS.md, section 8).
+# Working pictures of the design phase (300 MB) and the pages that show them. Some early ones show a private network address.
+design/screenshots export-ignore
+design/AUDIT.md export-ignore
+design/reviews/phase6/*.html export-ignore
+design/reviews/phase6/*.js export-ignore
+design/reviews/phase6/step-4-lab export-ignore

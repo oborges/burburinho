@@ -1,0 +1,29 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# data: databases, uploaded images, backups
+data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite*
+*.tgz
+*.tar.gz
+burburinho-backup*
+
+# credentials
+.deploy-secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# design work that is not published
+.design-env
+design/references/third-party/
+design/reviews/phase6/burburinho-step5-review/
+*.zip

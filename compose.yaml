@@ -1,0 +1,37 @@
+# Burburinho on one computer: one container, one volume, nothing else. Start it with: docker compose up -d
+# Settings go in a file named .env beside this one. Copy .env.example. Guide: INSTALL.md
+name: burburinho
+
+services:
+  burburinho:
+    # Always built from this folder, never fetched: "localhost" belongs to no registry. A ready-made image: compose.image.yaml
+    build: .
+    image: localhost/burburinho
+    pull_policy: build
+    restart: unless-stopped
+    ports:
+      - "${BURBURINHO_PORT:-3000}:3000"
+    environment:
+      BURBURINHO_ADMIN_PASSWORD: ${BURBURINHO_ADMIN_PASSWORD:-}
+      BURBURINHO_SECRET: ${BURBURINHO_SECRET:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      BURBURINHO_DB: /app/data/burburinho.db
+    volumes:
+      # Database and uploaded images. BURBURINHO_DATA can be a folder of this computer, such as /srv/burburinho.
+      - ${BURBURINHO_DATA:-data}:/app/data
+    # An ordinary user. The container's own files are read-only, so data can only go to the volume.
+    user: ${BURBURINHO_USER:-1000:1000}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+    # The server needs 8 seconds at most to finish what was begun.
+    stop_grace_period: 15s
+
+volumes:
+  data:

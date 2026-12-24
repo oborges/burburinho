@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Burburinho · art direction comparison</title>
+<style>
+  /* Deliberately neutral: this page frames the concepts and must not compete with them. */
+  :root { --bg: #e9e9e7; --panel: #fff; --ink: #1d1d1f; --ink-2: #5f6066; --line: #d6d6d3; --focus: #2f6fdf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 auto 0 0; font-size: 15px; font-weight: 650; }
+  h1 span { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .group { display: flex; align-items: center; gap: 8px; }
+  .group > span { color: var(--ink-2); font-size: 12.5px; }
+  .seg { display: flex; padding: 2px; background: #f1f1ef; border: 1px solid var(--line); border-radius: 8px; }
+  .seg button { border: 0; background: none; padding: 6px 11px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 2px #0002, 0 0 0 1px var(--line); }
+  .seg kbd { font: 11px system-ui; color: var(--ink-2); margin-left: 5px; }
+  label.chk { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12.5px; }
+  main { padding: 20px; }
+  .grid { display: grid; gap: 20px; }
+  .grid.one { grid-template-columns: minmax(0, 1fr); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.phones.four { grid-template-columns: repeat(4, minmax(0, 360px)); }
+  .notes.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  figure.d figcaption b::after { content: "new"; margin-left: 8px; padding: 1px 6px; border-radius: 99px; background: #1F44D6; color: #fff; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+  .extra { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 12.5px; }
+  .extra a { color: var(--ink-2); }
+  .grid.phones { grid-template-columns: repeat(3, minmax(0, 400px)); justify-content: center; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  figcaption { display: flex; align-items: baseline; gap: 10px; }
+  figcaption b { font-size: 14px; }
+  figcaption a { margin-left: auto; color: var(--ink-2); font-size: 12.5px; }
+  .viewport { position: relative; width: 100%; overflow: hidden; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px -12px #0003; }
+  .viewport iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+  .phone .viewport { border-radius: 36px; box-shadow: 0 0 0 10px #1d1d1f, 0 20px 40px -10px #0005; margin: 10px; width: calc(100% - 20px); }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+  .grid.one + .notes { grid-template-columns: minmax(0, 760px); }
+  .note { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .note h2 { margin: 0 0 4px; font-size: 15px; }
+  .note p { margin: 6px 0; color: #34353a; }
+  .note dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 13px; }
+  .note dt { color: var(--ink-2); }
+  .note dd { margin: 0; }
+  .hint { margin: 18px 0 0; color: var(--ink-2); font-size: 12.5px; text-align: center; }
+  @media (max-width: 1100px) { .grid.three, .notes { grid-template-columns: 1fr; } .grid.phones { grid-template-columns: repeat(auto-fit, minmax(280px, 380px)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Burburinho <span>Art direction, round 2. Same data in every concept.</span></h1>
+  <div class="group"><span>Concept</span>
+    <div class="seg" id="concepts" role="group" aria-label="Concept">
+      <button data-c="all">All four<kbd>0</kbd></button>
+      <button data-c="a">A Editorial Playful<kbd>1</kbd></button>
+      <button data-c="b">B Precision Studio<kbd>2</kbd></button>
+      <button data-c="c">C Bold Collective<kbd>3</kbd></button>
+      <button data-c="d">D Burburinho<kbd>4</kbd></button>
+    </div>
+  </div>
+  <div class="group"><span>Screen</span>
+    <div class="seg" id="screens" role="group" aria-label="Screen">
+      <button data-s="workspace">Workspace<kbd>W</kbd></button>
+      <button data-s="editor">Editor<kbd>E</kbd></button>
+      <button data-s="live">Live<kbd>L</kbd></button>
+      <button data-s="mobile">Phone<kbd>P</kbd></button>
+    </div>
+  </div>
+  <div class="group"><span>Desktop size</span>
+    <div class="seg" id="sizes" role="group" aria-label="Desktop size">
+      <button data-w="1920" data-h="1080">1920</button>
+      <button data-w="1440" data-h="900">1440</button>
+      <button data-w="1280" data-h="800">1280</button>
+    </div>
+  </div>
+  <label class="chk"><input type="checkbox" id="still" /> Show final state (no animation)</label>
+</header>
+<main>
+  <div id="grid" class="grid"></div>
+  <div id="notes" class="notes"></div>
+  <p class="hint">The frames are the working prototypes, so you can click, type and vote inside them. Live screens replay the 126 votes arriving (in D, press H to hide and reveal); each has its own presenter controls under the stage, and J toggles the large join code.</p>
+</main>
+<script>
+const CONCEPTS = {
+  a: { name: "A · Editorial Playful", idea: "A crowd of dots. Every answer is a dot that drops into its column, and the columns are the chart.",
+       type: "Bricolage Grotesque for display, DM Sans for text", color: "Cobalt on warm paper, plus ruby, green and ochre for data", bold: "Dot columns, big condensed numerals, settings written as sentences", risk: "Dot columns need grouping above roughly 400 people. The playful tone may feel light for executive briefings." },
+  b: { name: "B · Precision Studio", idea: "A quiet, exact instrument. Neutral surfaces, a graphite slide theme, and one emerald that only means live, selected or leading.",
+       type: "Geist, one family, tabular figures", color: "Neutral greys, graphite slides, emerald signal", bold: "Command menu, keyboard everywhere, contextual toolbar on the canvas, presenter console", risk: "Least memorable on a big screen. Its quality shows in use, less in a screenshot." },
+  d: { name: "D · Burburinho", idea: "A's identity, B's working tools, C's energy on the phone. One dot field that moves from the waiting-room crowd to the hidden pool to the answer columns.",
+       type: "Bricolage Grotesque for display, DM Sans for interface", color: "Warm paper, ink and one cobalt; five muted data colours; paper and night stages", bold: "Speech bubble of dots, reveal that moves every dot into its column, dot unit fixed from the room size", risk: "The dot field needs real-projector testing; the phone is calmer than C. Rounding and partial dots must be explained to presenters.",
+       extra: [["Brand", "brand"], ["Presenter console", "presenter"], ["Every phone state", "phones"], ["Results report", "results"], ["Waiting room", "live", "slide=0"], ["Hidden results", "live", "hidden"], ["5,000 people", "live", "n=5000"], ["Night stage", "live", "theme=night"], ["Bars", "live", "bars"], ["Word cloud", "live", "slide=2"], ["Open-ended", "live", "slide=3"], ["Scales", "live", "slide=4"], ["Ranking", "live", "slide=5"], ["Quiz", "live", "slide=6"], ["Leaderboard", "live", "slide=7"], ["Q&A", "live", "slide=8"], ["Português", "workspace", "lang=pt"], ["Long copy", "live", "lang=pt&long"]] },
+  c: { name: "C · Bold Collective", idea: "Every answer owns a shape and a colour, everywhere: circle, square, triangle, half-disc. Results are shapes that grow by area.",
+       type: "Archivo, from condensed 62 to expanded 125 width", color: "True black stage, yellow, pink, blue and mint", bold: "Area-true shapes, poster typography, full-colour phone tiles", risk: "Strongest at events, loudest in a small team meeting. Area is harder to compare exactly than length." },
+};
+const SCREENS = ["workspace", "editor", "live", "mobile"];
+const params = new URLSearchParams(location.search);
+const state = { c: params.get("c") || "all", s: params.get("s") || "live", w: +(params.get("w") || 1440), h: +(params.get("h") || 900), still: params.has("still") };
+const grid = document.getElementById("grid"), notes = document.getElementById("notes");
+
+function src(c) { return `./concept-${c}/?embed${state.still ? "&still" : ""}#${state.s}`; }
+function render() {
+  const list = state.c === "all" ? ["a", "b", "c", "d"] : [state.c];
+  const phone = state.s === "mobile";
+  const W = phone ? 390 : state.w, H = phone ? 844 : state.h;
+  grid.className = "grid " + (phone ? "phones" : "") + (list.length > 3 ? " four" : list.length > 1 ? " three" : " one");
+  notes.className = "notes" + (list.length > 3 ? " four" : "");
+  grid.innerHTML = list.map((c) => `
+    <figure class="${phone ? "phone" : ""} ${c}">
+      <figcaption><b>${CONCEPTS[c].name}</b><span>${phone ? "390 × 844" : W + " × " + H}</span><a href="${src(c).replace("?embed&", "?").replace("?embed", "")}" target="_blank">Open on its own</a></figcaption>
+      <div class="viewport" style="aspect-ratio:${W}/${H}"><iframe title="${CONCEPTS[c].name}, ${state.s}" src="${src(c)}" width="${W}" height="${H}"></iframe></div>
+    </figure>`).join("");
+  notes.innerHTML = list.map((c) => { const k = CONCEPTS[c]; return `
+    <section class="note"><h2>${k.name}</h2><p>${k.idea}</p>
+      <dl><dt>Type</dt><dd>${k.type}</dd><dt>Colour</dt><dd>${k.color}</dd><dt>Signature</dt><dd>${k.bold}</dd><dt>Watch out</dt><dd>${k.risk}</dd></dl>${k.extra ? `<p class="extra">${k.extra.map(([l, s, q]) => `<a href="./concept-d/?${q ?? ""}#${s}" target="_blank">${l}</a>`).join("")}</p>` : ""}</section>`; }).join("");
+  fit();
+  for (const b of document.querySelectorAll("#concepts button")) b.setAttribute("aria-pressed", b.dataset.c === state.c);
+  for (const b of document.querySelectorAll("#screens button")) b.setAttribute("aria-pressed", b.dataset.s === state.s);
+  for (const b of document.querySelectorAll("#sizes button")) { b.setAttribute("aria-pressed", +b.dataset.w === state.w); b.disabled = phone; }
+  document.getElementById("still").checked = state.still;
+  const q = new URLSearchParams({ c: state.c, s: state.s, w: state.w, h: state.h }); if (state.still) q.set("still", "");
+  history.replaceState(null, "", "?" + q.toString().replace("still=", "still"));
+}
+function fit() {
+  for (const v of document.querySelectorAll(".viewport")) {
+    const f = v.querySelector("iframe");
+    f.style.transform = `scale(${v.clientWidth / f.width})`;
+  }
+}
+new ResizeObserver(fit).observe(grid);
+document.getElementById("concepts").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.c = b.dataset.c; render(); } };
+document.getElementById("screens").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.s = b.dataset.s; render(); } };
+document.getElementById("sizes").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.w = +b.dataset.w; state.h = +b.dataset.h; render(); } };
+document.getElementById("still").onchange = (e) => { state.still = e.target.checked; render(); };
+addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select")) return;
+  const m = { "0": "all", "1": "a", "2": "b", "3": "c", "4": "d" }[e.key];
+  if (m) { state.c = m; render(); }
+  const s = { w: "workspace", e: "editor", l: "live", p: "mobile" }[e.key.toLowerCase()];
+  if (s) { state.s = s; render(); }
+});
+render();
+</script>
+</body>
+</html>
